@@ -148,6 +148,14 @@ Building a release
 ./gradlew assembleRelease
 The release APK will be at app/build/outputs/apk/release/app-release.apk.
 
+Release signing credentials are not stored in this repository. Supply
+them locally via environment variables (`COB_KEYSTORE`,
+`COB_STORE_PASSWORD`, `COB_KEY_ALIAS`, `COB_KEY_PASSWORD`) or the
+matching Gradle properties (`cobKeystore`, `cobStorePassword`,
+`cobKeyAlias`, `cobKeyPassword`) in `~/.gradle/gradle.properties`, e.g.
+`COB_STORE_PASSWORD=... COB_KEY_PASSWORD=... ./gradlew assembleRelease`.
+Debug builds (`assembleDebug`, as run in CI) need no signing credentials.
+
 Tech Stack
 Layer	Technology
 Language	Kotlin 2.1

@@ -9,10 +9,29 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("../cob-release.jks")
-            storePassword = "Cornmaize78!"
-            keyAlias = "cob"
-            keyPassword = "Cornmaize78!"
+            // Signing credentials are never stored in this repository.
+            // Supply them locally via environment variables
+            // (COB_KEYSTORE, COB_STORE_PASSWORD, COB_KEY_ALIAS,
+            // COB_KEY_PASSWORD) or Gradle properties in
+            // ~/.gradle/gradle.properties (cobKeystore, cobStorePassword,
+            // cobKeyAlias, cobKeyPassword), e.g.:
+            //   COB_STORE_PASSWORD=... COB_KEY_PASSWORD=... ./gradlew assembleRelease
+            // With none set (e.g. CI assembleDebug) the passwords default
+            // to empty and only the debug build is expected to run.
+            storeFile = file(
+                System.getenv("COB_KEYSTORE")
+                    ?: project.findProperty("cobKeystore") as String?
+                    ?: "../cob-release.jks"
+            )
+            storePassword = System.getenv("COB_STORE_PASSWORD")
+                ?: project.findProperty("cobStorePassword") as String?
+                ?: ""
+            keyAlias = System.getenv("COB_KEY_ALIAS")
+                ?: project.findProperty("cobKeyAlias") as String?
+                ?: "cob"
+            keyPassword = System.getenv("COB_KEY_PASSWORD")
+                ?: project.findProperty("cobKeyPassword") as String?
+                ?: ""
         }
     }
 
