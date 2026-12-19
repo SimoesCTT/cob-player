@@ -1,5 +1,11 @@
 # 🌽 Cob Player
 
+
+<!-- payhip-funnel -->
+> **▶ Get Cob Player ready to use:** [Buy on Payhip — instant download](https://payhip.com/b/XwFaN?utm_source=github&utm_medium=readme&utm_campaign=cob-player) · Support: amexsimoes@gmail.com
+> Prefer building from source? This repo has you covered — see the install/build docs below.
+<!-- /payhip-funnel -->
+
 > *Every seed of media, played.*
 
 A modern Android media player built for 2026 — universal codec support, network shares, cross-device resume, and a corn-themed UI that shits all over VLC.
